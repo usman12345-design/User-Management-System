@@ -15,6 +15,7 @@ $(document).ready(function(){
                     setTimeout(function(){
                      $(".success_message").hide();
                     },2000);
+                    loadtable();
                     $("#submit_form").trigger("reset");
 
                 }else{
@@ -30,4 +31,31 @@ $(document).ready(function(){
     
     });
 
+    function loadtable(){
+        $.ajax({
+              url: "php/load.php",
+            type: "GET",
+            dataType :"JSON",
+            success: function(data){
+                $("#load_table").find("tr:gt(0)").remove();
+                if(data=="error"){
+                    $("#load_table").append("<tr>"+
+                        "<td colspan='3'>"+ "unable to load "+"</td>" +
+                        "</tr>");
+                }else{
+                   $.each(data,function(key,value){ 
+                   $("#load_table").append("<tr>"+
+                       "<td>"+ value.id+"</td>"+
+                        "<td>"+ value.name+"</td>"+
+                        "<td>"+ value.email+"</td>"+
+                        "<td>"+"<button type='submit' id='del_btn' data_id =" +value.id+ "> delete </button></td>"+
+                         "<td>"+"<button type='submit' id='edit_btn' data_id =" +value.id+ "> edit </button></td>"+
+                        "</tr>");
+                    });
+                }
+            }
+
+        });
+    };
+    loadtable();
 });
