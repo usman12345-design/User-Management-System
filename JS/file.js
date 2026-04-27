@@ -48,8 +48,8 @@ $(document).ready(function(){
                        "<td>"+ value.id+"</td>"+
                         "<td>"+ value.name+"</td>"+
                         "<td>"+ value.email+"</td>"+
-                        "<td>"+"<button type='submit' id='del_btn' data_id =" +value.id+ "> delete </button></td>"+
-                         "<td>"+"<button type='submit' id='edit_btn' data_id =" +value.id+ "> edit </button></td>"+
+                        "<td>"+"<button type='submit' class='del_btn' data_did =" +value.id+ "> delete </button></td>"+
+                         "<td>"+"<button type='submit' class='edit_btn' data_eid =" +value.id+ "> edit </button></td>"+
                         "</tr>");
                     });
                 }
@@ -58,4 +58,35 @@ $(document).ready(function(){
         });
     };
     loadtable();
+
+        $(document).on("click",".del_btn",function(e){
+            e.preventDefault();
+            var id = $(this).attr("data_did");
+            const $targetRow = $(this).closest('tr');
+            $.ajax({
+                url: "php/delete.php",
+                type: "POST",
+                data: {id:id},
+                success: function(data){
+                
+                    if(data=="1"){
+                        $targetRow.fadeOut();
+                        $(".success_message").css("display","block");
+                        setTimeout(function(){
+                        $(".success_message").hide();
+                        },2000);
+
+                    }else{
+                        $(".error_message").css("display","block")
+                        setTimeout(function(){
+                        $(".error_message").hide();
+                        },2000);
+                    }
+
+                }
+        });
+
+    
+    });
+
 });
