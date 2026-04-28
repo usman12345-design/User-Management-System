@@ -89,4 +89,39 @@ $(document).ready(function(){
     
     });
 
+    $(document).on("click",".edit_btn",function(e){
+        e.preventDefault(); 
+        var eid = $(this).attr("data_eid");
+        var obj ={id:eid};
+        var myjson=JSON.stringify(obj);
+        console.log(myjson);
+        $.ajax({
+            url: "php/edit.php",
+            type: "POST",
+            dataType: "JSON",
+            data: myjson,
+            success: function(data){
+                console.log(typeof data);
+                console.table(data);
+            
+                    if(data==="error"){
+                    $(".error_message").css("display","block")
+                        setTimeout(function(){
+                        $(".error_message").hide();
+                        },2000);
+                    }else{
+                        $(".modal_box").css("display","block");
+                        $("#edit_id").val(data[0].id);
+                        $("#edit_name").val(data[0].name);
+                        $("#edit_email").val(data[0].email);
+                    }
+
+            }
+        });
+    });
+
+    $(".close").click(function(){
+    $(".modal_box").hide();
+  });
+
 });
