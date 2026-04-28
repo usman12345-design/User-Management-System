@@ -59,8 +59,9 @@ $(document).ready(function(){
     };
     loadtable();
 
-        $(document).on("click",".del_btn",function(e){
+    $(document).on("click",".del_btn",function(e){
             e.preventDefault();
+            if (confirm("Are you sure you want to delete this item?")) {
             var id = $(this).attr("data_did");
             const $targetRow = $(this).closest('tr');
             $.ajax({
@@ -85,8 +86,7 @@ $(document).ready(function(){
 
                 }
         });
-
-    
+    }
     });
 
     $(document).on("click",".edit_btn",function(e){
@@ -123,5 +123,38 @@ $(document).ready(function(){
     $(".close").click(function(){
     $(".modal_box").hide();
   });
+
+    $(".update").click(function(e){
+            e.preventDefault();
+            var eid = $("#edit_id").val();
+            var ename = $("#edit_name").val();
+            var eemail = $("#edit_email").val();
+            var obj ={id:eid,name:ename,email:eemail};
+            var myjson = JSON.stringify(obj);
+        $.ajax({
+                url: "php/update.php",
+                type: "POST",
+                dataType: "JSON",
+                data: myjson,
+                success: function(data){
+                    console.log(typeof data);
+                    console.table(data);
+                
+                        if(data==true){
+                            loadtable();
+                            $(".modal_box").hide();
+                          $(".success_message").css("display","block");
+                             setTimeout(function(){
+                               $(".success_message").hide();
+                             },2000);
+                        }else{
+                              $(".error_message").css("display","block")
+                              setTimeout(function(){
+                                 $(".error_message").hide();
+                              },2000);
+                        }
+                }        
+           });            
+    });
 
 });
