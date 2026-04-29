@@ -176,7 +176,7 @@ $(document).ready(function(){
                         }else{
                              $(".list").show();
                              $.each(data,function(key,value){
-                              $(".list").append(  "<li class='rec'>"+value.name+"</li>");
+                              $(".list").append(  "<li class='rec'> <span>"+value.name+"</span></li>");
                              });
                         }
                 }        
