@@ -4,8 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Submition By Ajex</title>
+    <link rel="stylesheet" type="text/css" href="css/custom.css">
 </head>
 <body>
+    <div>USER MANAGEMENT SYSTEM</div>
+    <div class="search_box" style="border: solid rgb(85, 4, 4); padding: 8px; width: 35em;">
+    <form id="search_form" method="POST">
+        <div class="input-row">
+            <label>Search Name:</label>
+            <input type="text" id="search_name" placeholder="name" autocomplete="off" required>
+            <button type="submit" id="search_btn">search</button>
+        </div>
+        
+        <ul class="list" style="list-style: none; padding: 0; margin: 0; border: 1px solid #ccc; display:none;"></ul>
+    </form>  
+</div>
     <div id="insert_form" style="border: solid rgb(85, 4, 4);padding : 8px;width:35em;">
         <form id="submit_form" method="POST">
             <label>Name:</label>

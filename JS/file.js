@@ -101,8 +101,6 @@ $(document).ready(function(){
             dataType: "JSON",
             data: myjson,
             success: function(data){
-                console.log(typeof data);
-                console.table(data);
             
                     if(data==="error"){
                     $(".error_message").css("display","block")
@@ -136,10 +134,7 @@ $(document).ready(function(){
                 type: "POST",
                 dataType: "JSON",
                 data: myjson,
-                success: function(data){
-                    console.log(typeof data);
-                    console.table(data);
-                
+                success: function(data){      
                         if(data==true){
                             loadtable();
                             $(".modal_box").hide();
@@ -157,4 +152,75 @@ $(document).ready(function(){
            });            
     });
 
+     $("#search_name").on("keyup", function(e){
+            var sname = $("#search_name").val();
+            if(sname == "") {
+               $(".rec").remove();
+                $(".list").hide();
+              return; 
+              }
+            var obj ={name:sname};
+            var myjson = JSON.stringify(obj);
+
+        $.ajax({
+                url: "php/search.php",
+                type: "POST",
+                dataType: "JSON",
+                data: myjson,
+                success: function(data){
+                     $(".rec").remove();
+                        if(data=="" || data.length == 0){
+                            $(".list").show();
+                             $(".list").append(
+                            "<li class='rec'>no match found</li>");
+                        }else{
+                             $(".list").show();
+                             $.each(data,function(key,value){
+                              $(".list").append(  "<li class='rec'>"+value.name+"</li>");
+                             });
+                        }
+                }        
+           });            
+    });
+
+    $(document).on("click"," .rec",function(){
+        let selectedText = $(this).text();
+    if(selectedText !== "no match found") {
+        $("#search_name").val(selectedText);} 
+        $(".list").fadeOut();
+    })
+
+    $("#search_btn").on("click",function(e){
+        e.preventDefault();
+     var txt = $("#search_name").val();
+     var obj = {name:txt};
+     var myjson = JSON.stringify(obj);
+      $.ajax({
+              url: "php/load.php",
+            type: "POST",
+            dataType :"JSON",
+            data: myjson,
+            success: function(data){
+                $("#load_table").find("tr:gt(0)").remove();
+                if(data=="error"){
+                     $(".rec").remove();
+                      $(".list").hide();
+                    $("#load_table").append("<tr>"+
+                        "<td colspan='5'>"+ "unable to load "+"</td>" +
+                        "</tr>");
+                }else{
+                   $.each(data,function(key,value){ 
+                   $("#load_table").append("<tr>"+
+                       "<td>"+ value.id+"</td>"+
+                        "<td>"+ value.name+"</td>"+
+                        "<td>"+ value.email+"</td>"+
+                        "<td>"+"<button type='submit' class='del_btn' data_did =" +value.id+ "> delete </button></td>"+
+                         "<td>"+"<button type='submit' class='edit_btn' data_eid =" +value.id+ "> edit </button></td>"+
+                        "</tr>");
+                    });
+                }
+            }
+
+        });
+    })
 });

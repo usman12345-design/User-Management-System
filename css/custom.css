@@ -1,0 +1,31 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+.input-row {
+    display: flex;       
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.list {
+    background: white; 
+    width: 177px;        
+    position: absolute;  
+    z-index: 100;
+    left: 8%;
+   ;
+}
+
+.rec {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.rec:hover {
+    background-color: #f0f0f0;
+}
